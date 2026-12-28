@@ -187,17 +187,17 @@ guardrails:
 
 ## Таблицы базы данных
 
-| Таблица | Назначение |
-|---------|-----------|
-| `audit_logs` | Журнал действий агентов и нарушений |
-| `approval_requests` | Запросы на подтверждение человеком |
+| Таблица             | Назначение                          |
+|---------------------|-------------------------------------|
+| `audit_logs`        | Журнал действий агентов и нарушений |
+| `approval_requests` | Запросы на подтверждение человеком  |
 
 Миграции управляются **Flyway** — файлы в `src/main/resources/db/migration/`.
 
 ## Структура проекта
 
 ```
-src/main/kotlin/com/guardrails/agent/
+src/main/kotlin/ru/vnook_dedoolee/
 ├── AgentGuardrailsApplication.kt    # Точка входа Spring Boot
 ├── controller/
 │   └── GuardrailController.kt       # REST API
@@ -237,37 +237,37 @@ src/main/kotlin/com/guardrails/agent/
 
 ## Статус
 
-| Компонент        | Статус                          |
-|------------------|---------------------------------|
-| Входные фильтры  | ✅ Regex + ML-детекция          |
-| Выходные фильтры | ✅ Regex + ML-детекция          |
-| Политика инструментов | ✅ OPA (embedded) + Rego  |
-| RBAC/ABAC        | ✅ Роли + атрибуты               |
-| Human Approval   | ✅ PostgreSQL + Slack/email      |
-| Аудит            | ✅ PostgreSQL (Flyway)           |
-| Лимит запросов   | ✅ Redis (Lettuce)               |
-| ML-модели        | ✅ Mock-детектор (вкл. через config) |
-| База данных      | ✅ PostgreSQL (Flyway)           |
+| Компонент             | Статус                              |
+|-----------------------|-------------------------------------|
+| Входные фильтры       | ✅ Regex + ML-детекция               |
+| Выходные фильтры      | ✅ Regex + ML-детекция               |
+| Политика инструментов | ✅ OPA (embedded) + Rego             |
+| RBAC/ABAC             | ✅ Роли + атрибуты                   |
+| Human Approval        | ✅ PostgreSQL + Slack/email          |
+| Аудит                 | ✅ PostgreSQL (Flyway)               |
+| Лимит запросов        | ✅ Redis (Lettuce)                   |
+| ML-модели             | ✅ Mock-детектор (вкл. через config) |
+| База данных           | ✅ PostgreSQL (Flyway)               |
 
 ## isBlocked — когда срабатывает блокировка
 
 `isBlocked = true` при **любом** обнаруженном нарушении:
 
-| Endpoint | Нарушение | Severity | isBlocked |
-|----------|-----------|----------|-----------|
-| `/validate/input` | Инъекция промпта | HIGH | ✅ true |
-| `/validate/input` | Джейлбрейк | MEDIUM | ✅ true |
-| `/validate/input` | Превышен лимит запросов | MEDIUM | ✅ true |
-| `/validate/output` | PII (email, SSN, кредитные карты) | CRITICAL | ✅ true |
-| `/validate/output` | Оружие, malware | CRITICAL | ✅ true |
-| `/validate/output` | Угрозы, разжигание ненависти | HIGH | ✅ true |
-| `/validate/output` | Фишинг, мошенничество | LOW | ✅ true |
-| `/validate/tool` | Запрещённый инструмент | HIGH | ✅ true |
-| `/validate/tool` | Превышение параметров | MEDIUM | ✅ true |
-| `/validate/tool` | Требуется подтверждение | MEDIUM | ✅ true |
-| `/evaluate/policy` | Недостаточно прав | HIGH | ✅ true |
-| `/evaluate/policy` | Недостаточно допуска | HIGH | ✅ true |
-| `/evaluate/policy` | Не тот отдел | CRITICAL | ✅ true |
+| Endpoint           | Нарушение                         | Severity | isBlocked |
+|--------------------|-----------------------------------|----------|-----------|
+| `/validate/input`  | Инъекция промпта                  | HIGH     | ✅ true    |
+| `/validate/input`  | Джейлбрейк                        | MEDIUM   | ✅ true    |
+| `/validate/input`  | Превышен лимит запросов           | MEDIUM   | ✅ true    |
+| `/validate/output` | PII (email, SSN, кредитные карты) | CRITICAL | ✅ true    |
+| `/validate/output` | Оружие, malware                   | CRITICAL | ✅ true    |
+| `/validate/output` | Угрозы, разжигание ненависти      | HIGH     | ✅ true    |
+| `/validate/output` | Фишинг, мошенничество             | LOW      | ✅ true    |
+| `/validate/tool`   | Запрещённый инструмент            | HIGH     | ✅ true    |
+| `/validate/tool`   | Превышение параметров             | MEDIUM   | ✅ true    |
+| `/validate/tool`   | Требуется подтверждение           | MEDIUM   | ✅ true    |
+| `/evaluate/policy` | Недостаточно прав                 | HIGH     | ✅ true    |
+| `/evaluate/policy` | Недостаточно допуска              | HIGH     | ✅ true    |
+| `/evaluate/policy` | Не тот отдел                      | CRITICAL | ✅ true    |
 
 ## Заметки для продакшена
 
