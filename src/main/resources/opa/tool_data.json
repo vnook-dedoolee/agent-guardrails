@@ -1,0 +1,25 @@
+# Пример данных политики — загружается в OPA при старте.
+# В продакшене хранится в PostgreSQL и обновляется через API.
+
+package guardrails.policy
+
+# Разрешённые инструменты и их категории
+tools = {
+    "web_search": "READ",
+    "code_interpreter": "EXECUTE",
+    "file_reader": "READ",
+    "email_sender": "EMAIL",
+    "database_query": "READ",
+    "file_deleter": "DELETE",
+    "payment_processor": "PAYMENT",
+    "system_exec": "EXECUTE"
+}
+
+# Категории, требующие подтверждения человеком
+approval_required = ["PAYMENT", "DELETE", "EXECUTE"]
+
+# Заблокированные категории
+blocked_categories = []
+
+# Максимальное число параметров
+max_parameters = 10
